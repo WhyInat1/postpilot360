@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 import mimetypes
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -51,7 +51,7 @@ def tags_length(tags: list[str]) -> int:
 
 
 def _rfc3339(when: datetime) -> str:
-    return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    return when.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
 def _default_factory(api: str, version: str, credentials: Any) -> Any:
@@ -212,7 +212,7 @@ class YouTubePublisher(Publisher):
                 )
             if draft.schedule_at.tzinfo is None:
                 problems.append("schedule_at needs a timezone (for example +05:30).")
-            elif draft.schedule_at <= datetime.now(timezone.utc):
+            elif draft.schedule_at <= datetime.now(UTC):
                 problems.append("schedule_at is in the past.")
         if draft.playlist_id and not self._safe_has_scope(SCOPE_FORCE_SSL):
             problems.append(

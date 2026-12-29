@@ -11,7 +11,7 @@ import os
 import re
 import secrets as _secrets
 import tempfile
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from pydantic import BaseModel, Field, field_validator
@@ -39,7 +39,7 @@ class Brief(BaseModel):
     deadline: date | None = None
     references: list[str] = Field(default_factory=list)  # links or file names for inspiration
     notes: str = ""
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
     @field_validator("id")
     @classmethod

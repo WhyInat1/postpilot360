@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import UTC, date, datetime, time, timedelta
 from typing import Any
 
 from postpilot import secrets
@@ -19,7 +19,7 @@ MAX_DAYS = 30
 
 def _unix(d: date, end_of_day: bool = False) -> int:
     t = time(23, 59, 59) if end_of_day else time(0, 0, 0)
-    return int(datetime.combine(d, t, tzinfo=timezone.utc).timestamp())
+    return int(datetime.combine(d, t, tzinfo=UTC).timestamp())
 
 
 def fetch_instagram_metrics(
@@ -105,7 +105,7 @@ def fetch_instagram_post_metrics(
     for each one. Stories are skipped (their insights expire after 24 hours). When the
     insights call fails for one post, its public like and comment counts are used.
     """
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     cutoff = now - timedelta(days=days)
     creds = secrets.get_secret(Platform.INSTAGRAM.value)
     if not creds or not creds.get("ig_user_id") or not creds.get("page_token"):

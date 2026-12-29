@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import hashlib
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from pathlib import Path
 
@@ -141,7 +141,7 @@ class PublishResult(BaseModel):
     remote_id: str | None = None
     url: str | None = None
     message: str = ""
-    published_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    published_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     # True when the final "create post" call failed in a way that does not prove the post is
     # NOT live (timeout, dropped connection, 5xx, no id in the answer). The queue then marks the
     # item ``needs_check`` instead of ``failed`` so nobody re-publishes a post that went live.

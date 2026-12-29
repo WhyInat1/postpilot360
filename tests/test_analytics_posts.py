@@ -1,7 +1,7 @@
 # ruff: noqa: S105, S106 - fake credentials used only as test fixtures
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
 import httpx
@@ -17,7 +17,7 @@ from postpilot.analytics.youtube import fetch_youtube_post_metrics
 from postpilot.models import Platform
 from postpilot.platforms.base import PlatformError
 
-NOW = datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 30, 12, 0, tzinfo=UTC)
 GRAPH = "https://graph.facebook.com/v26.0"
 
 

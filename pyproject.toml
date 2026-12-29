@@ -90,7 +90,7 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "S", "UP"]
-ignore = ["S101"]
+ignore = ["S101", "UP042"]  # UP042: keep (str, Enum); StrEnum changes str() output
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

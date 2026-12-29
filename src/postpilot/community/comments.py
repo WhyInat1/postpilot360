@@ -35,7 +35,7 @@ bulk or to accounts you do not own posts for.
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel
@@ -166,7 +166,7 @@ def _ts(value: Any) -> datetime | None:
 
 def _ms_ts(value: Any) -> datetime | None:
     try:
-        return datetime.fromtimestamp(int(value) / 1000, tz=timezone.utc) if value else None
+        return datetime.fromtimestamp(int(value) / 1000, tz=UTC) if value else None
     except (TypeError, ValueError, OverflowError):
         return None
 
@@ -767,7 +767,7 @@ class ReplyPublisher(Publisher):
             ok=True,
             remote_id=rid,
             message="Reply posted on YouTube.",
-            published_at=datetime.now(timezone.utc),
+            published_at=datetime.now(UTC),
         )
 
     def _instagram_reply(self, comment_id: str, text: str) -> PublishResult:

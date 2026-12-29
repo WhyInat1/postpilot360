@@ -6,7 +6,7 @@ import re
 import unicodedata
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from difflib import SequenceMatcher
 from typing import Any
 
@@ -118,7 +118,7 @@ def merge(
     raw = 0.65 * source score + 0.35 * recency (24 h half-life)
     then x (1 + niche boost) x (1 + 0.15 per extra source reporting the same topic).
     """
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     niche_kw = parse_keywords(niche)
     include_kw = parse_keywords(include)
     exclude_kw = parse_keywords(exclude)

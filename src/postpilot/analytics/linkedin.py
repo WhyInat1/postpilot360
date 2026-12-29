@@ -14,7 +14,7 @@ never raise: the numbers that could be read are returned with a note.
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 from urllib.parse import quote
 
@@ -44,7 +44,7 @@ def _post_text(post: dict[str, Any]) -> str:
 
 def _ms(value: Any) -> datetime | None:
     ms = as_int(value)
-    return datetime.fromtimestamp(ms / 1000, tz=timezone.utc) if ms else None
+    return datetime.fromtimestamp(ms / 1000, tz=UTC) if ms else None
 
 
 def fetch_linkedin_post_metrics(
@@ -58,7 +58,7 @@ def fetch_linkedin_post_metrics(
     """Per-post numbers for the connected LinkedIn organization over the last ``days`` days."""
     from postpilot.platforms.linkedin import LinkedInPublisher
 
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     cutoff = now - timedelta(days=days)
     client = http or Http()
     pub = publisher or LinkedInPublisher(http=client)

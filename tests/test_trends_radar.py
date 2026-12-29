@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from types import SimpleNamespace
 
 import pytest
@@ -8,7 +8,7 @@ from postpilot.models import TopicIdea, TrendItem
 from postpilot.trends import radar
 from postpilot.trends._common import TrendError, TrendSourceUnavailable
 
-NOW = datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 30, 12, 0, tzinfo=UTC)
 
 
 def yt(title, score, published="2026-12-30T06:00:00Z", **meta):

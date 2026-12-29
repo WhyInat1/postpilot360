@@ -18,7 +18,7 @@ import math
 import os
 import tempfile
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
@@ -52,7 +52,7 @@ class Experiment(BaseModel):
     alpha: float = 0.05
     power: float = 0.8
     status: Literal["running", "concluded"] = "running"
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     concluded_at: datetime | None = None
     winner: str | None = None
     notes: str = ""
@@ -273,6 +273,6 @@ class ExperimentLog:
             if result.enough_data and result.significant:
                 winner = result.challenger if (result.lift or 0) > 0 else result.control
         exp.status, exp.winner, exp.notes = "concluded", winner, notes or exp.notes
-        exp.concluded_at = datetime.now(timezone.utc)
+        exp.concluded_at = datetime.now(UTC)
         self._save(data)
         return exp

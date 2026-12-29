@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import plistlib
 import threading
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 
 import pytest
 import yaml
@@ -14,7 +14,7 @@ from postpilot.models import Platform, PostDraft
 from postpilot.pipeline import PipelineError, Stage
 
 runner = CliRunner()
-NOW = datetime.now(timezone.utc)
+NOW = datetime.now(UTC)
 
 
 @pytest.fixture

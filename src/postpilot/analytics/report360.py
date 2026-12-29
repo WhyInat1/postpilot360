@@ -38,7 +38,7 @@ import html
 import re
 from collections import defaultdict
 from collections.abc import Callable, Iterable
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from inspect import signature
 from pathlib import Path
 from statistics import mean, median
@@ -79,7 +79,7 @@ class PostMetric(BaseModel):
     @classmethod
     def _aware(cls, value: datetime | None) -> datetime | None:
         if value is not None and value.tzinfo is None:
-            return value.replace(tzinfo=timezone.utc)
+            return value.replace(tzinfo=UTC)
         return value
 
     @property
@@ -187,7 +187,7 @@ def _tz_name() -> str:
 def latest_snapshots(metrics: list[PostMetric]) -> list[PostMetric]:
     """Keep the newest snapshot per (platform, post_id)."""
     best: dict[tuple[Platform, str], PostMetric] = {}
-    floor = datetime.min.replace(tzinfo=timezone.utc)
+    floor = datetime.min.replace(tzinfo=UTC)
     for m in metrics:
         key = (m.platform, m.post_id)
         cur = best.get(key)
@@ -340,9 +340,9 @@ def build_report(
     Compares it with the period before it (week over week) and with the median post of the
     ``baseline_days`` before the period (per platform), and flags outlier posts.
     """
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     if now.tzinfo is None:
-        now = now.replace(tzinfo=timezone.utc)
+        now = now.replace(tzinfo=UTC)
     tz_name = tz_name or _tz_name()
     tz = ZoneInfo(tz_name)
     start, prev_start = now - timedelta(days=days), now - timedelta(days=2 * days)

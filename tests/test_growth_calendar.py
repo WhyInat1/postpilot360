@@ -1,5 +1,5 @@
 from collections import Counter
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -79,7 +79,7 @@ def test_ics_is_rfc5545_shaped(tmp_path):
             ),
         ]
     )
-    ics = to_ics(cal, now=datetime(2027, 1, 1, tzinfo=timezone.utc))
+    ics = to_ics(cal, now=datetime(2027, 1, 1, tzinfo=UTC))
     assert ics.startswith("BEGIN:VCALENDAR\r\n") and ics.endswith("END:VCALENDAR\r\n")
     lines = ics.split("\r\n")[:-1]
     assert all(len(line.encode("utf-8")) <= 75 for line in lines)

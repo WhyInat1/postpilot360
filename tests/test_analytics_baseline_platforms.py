@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import httpx
 import pytest
@@ -26,7 +26,7 @@ from postpilot.analytics.x import fetch_x_post_metrics
 from postpilot.models import Platform
 from postpilot.platforms.base import PlatformError
 
-NOW = datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 30, 12, 0, tzinfo=UTC)
 GRAPH = "https://graph.facebook.com/v26.0"
 LI = "https://api.linkedin.com/rest"
 XAPI = "https://api.x.com/2"

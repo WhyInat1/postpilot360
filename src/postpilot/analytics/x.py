@@ -11,7 +11,7 @@ says so instead of failing silently.
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from postpilot.analytics.base import as_int
@@ -51,7 +51,7 @@ def fetch_x_post_metrics(
     """Per-post numbers for your own X posts over the last ``days`` days (replies and reposts skipped)."""
     from postpilot.platforms.x import XPublisher
 
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     cutoff = now - timedelta(days=days)
     client = http or Http()
     pub = publisher or XPublisher(http=client)

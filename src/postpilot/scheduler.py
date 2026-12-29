@@ -28,7 +28,7 @@ import shutil
 import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -88,7 +88,7 @@ def pause(actor: str, reason: str = "") -> Path:
     path = pause_path()
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w", encoding="utf-8") as f:
-        f.write(f"paused by {actor} at {datetime.now(timezone.utc).isoformat()}\n{reason[:200]}\n")
+        f.write(f"paused by {actor} at {datetime.now(UTC).isoformat()}\n{reason[:200]}\n")
     with q._connect() as conn, q._tx(conn):
         q._audit(conn, None, "scheduler_pause", actor, reason=reason)
     return path
@@ -130,7 +130,7 @@ def due(
     now: datetime | None = None, max_late: timedelta = DEFAULT_MAX_LATE
 ) -> dict[str, list[dict[str, Any]]]:
     """What a run would do now: ``due`` (publish), ``missed`` (too late), ``upcoming`` and ``held``."""
-    now = _aware(now or datetime.now(timezone.utc))
+    now = _aware(now or datetime.now(UTC))
     out: dict[str, list[dict[str, Any]]] = {"due": [], "missed": [], "upcoming": [], "held": []}
     for item in q.list_items(status=q.Status.APPROVED, limit=1000, item_type="post"):
         if item.held and item.draft.schedule_at is not None and handles(item.platform):
@@ -190,7 +190,7 @@ def run(
     dry_run: bool = False,
 ) -> RunReport:
     """Publish every due item once. Raises :class:`SchedulerError` if another run holds the lock."""
-    now = _aware(now or datetime.now(timezone.utc))
+    now = _aware(now or datetime.now(UTC))
     report = RunReport(started_at=now, dry_run=dry_run)
     with run_lock():
         plan = due(now, max_late)

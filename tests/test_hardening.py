@@ -9,7 +9,7 @@ import os
 import shutil
 import socket
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -399,9 +399,9 @@ def test_report_markdown_escapes_titles_and_urls():
     from postpilot.analytics import report360 as r
 
     row = r.PostRow(platform=Platform.LINKEDIN, post_id="1", title="[x](javascript:alert(1)) | <b>",
-                    url="javascript:alert(1)", published_at=datetime.now(timezone.utc), exposure=1,
+                    url="javascript:alert(1)", published_at=datetime.now(UTC), exposure=1,
                     engagement=1, engagement_rate=0.1)
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     rep = r.Report360(generated_at=now, period_start=now, period_end=now, timezone="UTC", platforms=[],
                       top_posts=[row], bottom_posts=[], heatmap=[[None] * 24] * 7,
                       heatmap_counts=[[0] * 24] * 7, best_slots=[])

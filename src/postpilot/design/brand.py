@@ -17,15 +17,10 @@ Only two typefaces exist in a kit (heading and body), which enforces the
 from __future__ import annotations
 
 import re
-import sys
+import tomllib
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, field_validator
-
-if sys.version_info >= (3, 11):
-    import tomllib
-else:  # pragma: no cover
-    import tomli as tomllib
 
 HEX_RE = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
 FONT_RE = re.compile(r"^[A-Za-z0-9 \-]{1,64}$")

@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -20,7 +20,7 @@ def post(i, local_dt, rate, platform=Platform.INSTAGRAM):
     return PostMetric(
         platform=platform,
         post_id=str(i),
-        published_at=local_dt.astimezone(timezone.utc),
+        published_at=local_dt.astimezone(UTC),
         impressions=1000,
         likes=int(rate * 1000),
     )

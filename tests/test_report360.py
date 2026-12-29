@@ -1,5 +1,5 @@
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -15,7 +15,7 @@ from postpilot.analytics.report360 import (
 )
 from postpilot.models import Platform
 
-NOW = datetime(2027, 1, 11, 12, 0, tzinfo=timezone.utc)
+NOW = datetime(2027, 1, 11, 12, 0, tzinfo=UTC)
 IST = "Asia/Kolkata"
 
 
@@ -49,7 +49,7 @@ def test_metric_properties():
     assert PostMetric(platform="youtube", post_id="v", published_at=NOW, views=200, likes=10).exposure == 200
     assert PostMetric(platform="x", post_id="t", published_at=NOW).engagement_rate == 0.0
     naive = PostMetric(platform="x", post_id="t", published_at=datetime(2027, 1, 1))
-    assert naive.published_at.tzinfo is timezone.utc
+    assert naive.published_at.tzinfo is UTC
 
 
 def test_latest_snapshot_wins():
@@ -96,7 +96,7 @@ def test_heatmap_uses_local_time():
     post = PostMetric(
         platform="linkedin",
         post_id="l",
-        published_at=datetime(2027, 1, 4, 3, 30, tzinfo=timezone.utc),
+        published_at=datetime(2027, 1, 4, 3, 30, tzinfo=UTC),
         impressions=100,
         likes=10,
     )
@@ -107,7 +107,7 @@ def test_heatmap_uses_local_time():
 
 
 def test_best_slots_need_two_posts():
-    base = datetime(2027, 1, 4, 13, 30, tzinfo=timezone.utc)  # 19:00 IST Monday
+    base = datetime(2027, 1, 4, 13, 30, tzinfo=UTC)  # 19:00 IST Monday
     posts = [
         PostMetric(
             platform="instagram",

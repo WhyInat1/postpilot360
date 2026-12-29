@@ -11,7 +11,7 @@ Two rules apply everywhere:
 
 from __future__ import annotations
 
-from datetime import datetime, timezone, tzinfo
+from datetime import UTC, datetime, tzinfo
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from postpilot.errors import PostPilotError
@@ -24,7 +24,7 @@ class TimeParseError(PostPilotError, ValueError):
 def zone(name: str) -> tzinfo:
     """``ZoneInfo`` for an IANA name such as ``Asia/Kolkata``; ``UTC`` is always available."""
     if name.upper() == "UTC":
-        return timezone.utc
+        return UTC
     try:
         return ZoneInfo(name)
     except (ZoneInfoNotFoundError, ValueError) as exc:
@@ -38,7 +38,7 @@ def configured_zone() -> tzinfo:
 
         return zone(get_settings().timezone)
     except Exception:  # noqa: BLE001 - a broken config must not stop a date from parsing
-        return timezone.utc
+        return UTC
 
 
 def to_aware(value: datetime, tz: tzinfo | str | None = None) -> datetime:

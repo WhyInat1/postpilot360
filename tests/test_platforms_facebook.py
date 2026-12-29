@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import httpx
 import pytest
@@ -51,7 +51,7 @@ def test_validate(env):
     late = PostDraft(
         platform=Platform.FACEBOOK,
         media_path=path,
-        schedule_at=datetime.now(timezone.utc) + timedelta(days=40),
+        schedule_at=datetime.now(UTC) + timedelta(days=40),
         title="x" * 300,
     )
     info = MediaInfo(path=path, width=1, height=1, duration_s=99999, fps=30, video_codec="h264", size_bytes=1)
@@ -157,7 +157,7 @@ def test_scheduled_and_private_finish_flags(env):
         return httpx.Response(200, json={"success": True})
 
     respx.post(GV).mock(side_effect=handler)
-    when = datetime.now(timezone.utc) + timedelta(days=1)
+    when = datetime.now(UTC) + timedelta(days=1)
     pub = FacebookPublisher()
     assert pub.publish(PostDraft(platform=Platform.FACEBOOK, media_path=path, schedule_at=when)).ok
     assert finishes[-1]["published"] == "false"

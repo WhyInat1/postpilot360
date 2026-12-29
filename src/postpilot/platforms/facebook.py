@@ -7,7 +7,7 @@ transfer resumes from the offset Facebook last confirmed rather than from zero.
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -99,7 +99,7 @@ class FacebookPublisher(Publisher):
             if when.tzinfo is None:
                 problems.append("schedule_at needs a timezone (for example +05:30).")
             else:
-                delta = when - datetime.now(timezone.utc)
+                delta = when - datetime.now(UTC)
                 if not (MIN_SCHEDULE <= delta <= MAX_SCHEDULE):
                     problems.append("Facebook schedules between 10 minutes and 30 days ahead.")
         if draft.media_path is None:

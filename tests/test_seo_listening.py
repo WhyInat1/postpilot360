@@ -1,7 +1,7 @@
 # ruff: noqa: S105, S106 - fake credentials used only as test fixtures
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
 import httpx
@@ -16,7 +16,7 @@ from postpilot.media.srt import Cue, SRTError, format_srt, parse_srt, timestamp
 from postpilot.seo import keywords as kw
 from postpilot.trends.reddit import RedditClient
 
-NOW = datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 30, 12, 0, tzinfo=UTC)
 POPULAR = ["Kinetic LED wall at Auto Expo 2026", "LED floor dance", "Cricket highlights IND vs AUS"]
 TRENDS = ["auto expo 2026", "Bharat Mobility expo"]
 NICHE = ["kinetic installation", "LED", "expo"]

@@ -7,7 +7,7 @@ they live in the OS keychain through ``postpilot.secrets``.
 from __future__ import annotations
 
 import os
-import sys
+import tomllib
 from functools import lru_cache
 from pathlib import Path
 
@@ -16,11 +16,6 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 
 from postpilot.errors import PostPilotError
 from postpilot.models import Platform, Privacy
-
-if sys.version_info >= (3, 11):
-    import tomllib
-else:  # pragma: no cover
-    import tomli as tomllib
 
 HOME_ENV = "POSTPILOT_HOME"
 CONFIG_NAME = "config.toml"

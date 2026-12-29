@@ -26,7 +26,7 @@ import sqlite3
 import stat
 from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from enum import Enum
 from pathlib import Path
 from typing import Any
@@ -169,7 +169,7 @@ def scrub(text: str | None, limit: int = 2000) -> str:
 
 
 def _now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def db_path() -> Path:
@@ -541,7 +541,7 @@ def recover(item_id: int, actor: str, older_than: timedelta = STALE_PUBLISHING) 
         item = _fetch(conn, item_id)
         if item.status is not Status.PUBLISHING:
             raise QueueError(f"Item #{item_id} is {item.status.value}, not publishing; nothing to recover.")
-        updated = item.updated_at if item.updated_at.tzinfo else item.updated_at.replace(tzinfo=timezone.utc)
+        updated = item.updated_at if item.updated_at.tzinfo else item.updated_at.replace(tzinfo=UTC)
         age = _now() - updated
         if age < older_than:
             minutes = int(older_than.total_seconds() // 60)

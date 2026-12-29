@@ -9,7 +9,7 @@ write and approve; nothing here publishes - every post still goes through the qu
 from __future__ import annotations
 
 import uuid
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -187,11 +187,11 @@ def _fold(line: str) -> list[str]:
 
 
 def _utc(dt: datetime) -> str:
-    return dt.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    return dt.astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
 
 
 def to_ics(cal: ContentCalendar, now: datetime | None = None) -> str:
-    stamp = _utc(now or datetime.now(timezone.utc))
+    stamp = _utc(now or datetime.now(UTC))
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",

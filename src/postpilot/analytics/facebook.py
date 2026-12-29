@@ -11,7 +11,7 @@ the API returns is used.
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from postpilot import secrets
@@ -101,7 +101,7 @@ def fetch_facebook_post_metrics(
     notes: list[str] | None = None,
 ) -> list[PostMetric]:
     """Per-video numbers for the connected Facebook Page over the last ``days`` days."""
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     cutoff = now - timedelta(days=days)
     creds = secrets.get_secret(Platform.FACEBOOK.value)
     if not creds or not creds.get("page_id") or not creds.get("page_token"):

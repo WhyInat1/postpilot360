@@ -10,7 +10,7 @@ import sqlite3
 import stat
 import subprocess
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import keyring.core
@@ -245,7 +245,7 @@ def test_reapproving_published_item_says_already_published(home, pubs):
 
 def test_recover_stale_publishing_item(home):
     item = _item(home)
-    old = (datetime.now(timezone.utc) - timedelta(minutes=20)).isoformat()
+    old = (datetime.now(UTC) - timedelta(minutes=20)).isoformat()
     with sqlite3.connect(queue.db_path()) as conn:
         conn.execute("UPDATE items SET status = 'publishing', updated_at = ? WHERE id = ?", (old, item.id))
     res = runner.invoke(cli.app, ["queue", "recover", str(item.id)])
@@ -358,7 +358,7 @@ def test_symlink_swapped_in_before_staging_is_refused(home, pubs, tmp_path):
 
 
 def test_hold_blocks_publish_and_scheduler(home, pubs):
-    when = datetime.now(timezone.utc) - timedelta(minutes=5)
+    when = datetime.now(UTC) - timedelta(minutes=5)
     item = queue.submit(PostDraft(platform=Platform.X, text="later", schedule_at=when))
     queue.approve(item.id, "Asha")
     assert runner.invoke(cli.app, ["queue", "hold", str(item.id), "-r", "legal check"]).exit_code == 0
@@ -371,7 +371,7 @@ def test_hold_blocks_publish_and_scheduler(home, pubs):
 
 
 def test_scheduler_pause_and_resume(home, pubs):
-    when = datetime.now(timezone.utc) - timedelta(minutes=5)
+    when = datetime.now(UTC) - timedelta(minutes=5)
     item = queue.submit(PostDraft(platform=Platform.LINKEDIN, text="paused", schedule_at=when))
     queue.approve(item.id, "Asha")
     assert runner.invoke(cli.app, ["scheduler", "pause", "-r", "crisis"]).exit_code == 0
@@ -383,7 +383,7 @@ def test_scheduler_pause_and_resume(home, pubs):
 
 
 def test_scheduler_missed_logged_once(home, pubs):
-    when = datetime.now(timezone.utc) - timedelta(hours=10)
+    when = datetime.now(UTC) - timedelta(hours=10)
     item = queue.submit(PostDraft(platform=Platform.X, text="stale", schedule_at=when))
     queue.approve(item.id, "Asha")
     scheduler.run()

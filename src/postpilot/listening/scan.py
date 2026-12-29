@@ -19,7 +19,7 @@ import calendar
 import re
 from collections import Counter
 from collections.abc import Callable, Iterable
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
@@ -94,12 +94,12 @@ def _parse_time(value: Any) -> datetime | None:
     if not value:
         return None
     if isinstance(value, (int, float)):
-        return datetime.fromtimestamp(float(value), tz=timezone.utc)
+        return datetime.fromtimestamp(float(value), tz=UTC)
     try:
         dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
     except ValueError:
         return None
-    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
 
 
 # ---------------------------------------------------------------- sources
@@ -110,7 +110,7 @@ def youtube_mentions(terms: list[str], days: int, service: Any = None, per_term:
         from postpilot.trends.youtube import build_service
 
         service = build_service()
-    after = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    after = (datetime.now(UTC) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     out = []
     for term in terms:
         res = (
@@ -279,7 +279,7 @@ def scan(
     from postpilot.secrets import redact
 
     settings = _settings()
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     days = max(1, min(days, 30))
     if terms is None:
         terms = list(getattr(settings, "listening_terms", []) or [])

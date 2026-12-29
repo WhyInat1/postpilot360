@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 from postpilot.analytics.base import PlatformMetrics, as_int, date_range
@@ -110,7 +110,7 @@ def fetch_youtube_post_metrics(
     """
     from postpilot.platforms.youtube import YouTubePublisher
 
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     cutoff = now - timedelta(days=days)
     pub = publisher or YouTubePublisher()
     cap = max(1, min(max_videos, MAX_POST_VIDEOS))

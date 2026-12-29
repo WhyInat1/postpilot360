@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from types import SimpleNamespace
 
 import httplib2
@@ -120,7 +120,7 @@ def test_validate_limits(env):
         text="y" * 5001,
         tags=["t" * 300, "u" * 300],
         category_id="tech",
-        schedule_at=datetime.now(timezone.utc) + timedelta(days=1),
+        schedule_at=datetime.now(UTC) + timedelta(days=1),
         privacy=Privacy.PUBLIC,
         playlist_id="PL1",
     )
@@ -141,7 +141,7 @@ def test_validate_past_schedule_and_naive(env):
         media_path=path,
         title="t",
         privacy=Privacy.PRIVATE,
-        schedule_at=datetime.now(timezone.utc) - timedelta(hours=1),
+        schedule_at=datetime.now(UTC) - timedelta(hours=1),
     )
     assert any("past" in p for p in pub.validate(past, None))
     naive = past.model_copy(update={"schedule_at": datetime(2030, 1, 1)})
