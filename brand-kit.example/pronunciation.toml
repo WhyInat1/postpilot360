@@ -1,0 +1,4 @@
+# How names are spoken (for voice-over) and spelled (for captions).
+[names]
+"Your Brand" = { say = "your brand", spell = "Your Brand" }
+# "Client Name" = { say = "...", spell = "..." }

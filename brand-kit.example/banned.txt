@@ -1,0 +1,5 @@
+# One word or phrase per line. Case-insensitive. Added to the engine's AI-tell list.
+world-class
+best-in-class
+next-gen
+synergy

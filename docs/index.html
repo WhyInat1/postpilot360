@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PostPilot 360: a social media team that publishes nothing until you approve it</title>
+<meta name="description" content="Open-source and local-first. PostPilot 360 finds what is trending, writes and designs the post, cuts the video for each platform and publishes to YouTube, Instagram, Facebook, LinkedIn and X through their official APIs, after a named person approves it.">
+<meta property="og:title" content="PostPilot 360">
+<meta property="og:description" content="A social media team that publishes nothing until you approve it. Open source, runs on your own computer.">
+<meta property="og:image" content="https://whyinat1.github.io/postpilot360/banner.png">
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<!--
+  Type: Inter, self-hosted from docs/fonts (SIL OFL 1.1, see fonts/OFL.txt). Hallmark gate 1 (Inter as
+  display) is waived on purpose: Inter Display is the face of the PostPilot 360 logo lockup, so the
+  headline and the wordmark match. The waiver is also recorded in the stamp at the top of the CSS.
+  No third-party requests: no web-font CDN, no analytics.
+-->
+<style>
+/* Hallmark · v2.0.0 · genre: modern-minimal · theme: custom · posture: restrained · hero: settled · job: install · nav: wordmark left, four text links right, no button, no rule · footer: one line, licence left, repo link right · surface: ink on near-black ground, one well per page
+   Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a headline that states the rule rather than argues it; the real QA capture beside it carries the argument */
+/* Hallmark · waive 1 · Inter Display is the face of the PostPilot 360 logo lockup · the headline uses the same face as the logo wordmark, so the brand reads as one */
+/* Hallmark · waive 47b · one frame, a real postpilot queue approve capture inside · the terminal shows the real QA check refusing a caption before approval */
+
+@font-face{font-family:"PP Display";src:url(fonts/InterDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"PP Text";src:url(fonts/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Text";src:url(fonts/Inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --ground:#0B0D12;
+  --well:#10131A;
+  --raised:#151922;
+  --ink:#F4F2EE;
+  --mute:#A9A6A0;
+  --quiet:#85827C;
+  --line:#22262F;
+  --line-strong:#323743;
+  --accent:#FF5A1F;
+  --on-ink:#0B0D12;
+  --font-display:"PP Display","Inter Display",Inter,system-ui,sans-serif;
+  --font-text:"PP Text",Inter,system-ui,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;
+  --space-7:48px;--space-8:64px;--space-9:96px;--space-10:128px;--space-11:160px;--space-12:192px;
+  --radius:14px;--radius-sm:10px;--radius-pill:999px;
+  --container:1200px;
+}
+
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{color-scheme:dark;scrollbar-color:var(--line-strong) var(--ground)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--font-text);caret-color:var(--accent);-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--on-ink)}
+a{color:var(--ink);text-underline-offset:0.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:var(--radius-sm)}
+.wrap{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--space-5)}
+
+/* Nav */
+nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);padding:var(--space-5) 0}
+.brand{display:flex;align-items:center;gap:var(--space-3);font:700 19px/1 var(--font-display);letter-spacing:-0.01em;text-decoration:none;white-space:nowrap}
+.brand img{width:32px;height:32px;display:block}
+.links{display:flex;gap:var(--space-6)}
+.links a{color:var(--mute);text-decoration:none;font-size:15px;white-space:nowrap;padding:var(--space-2) 0}
+.links a:hover{color:var(--ink)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--space-8);align-items:center;padding:var(--space-9) 0 var(--space-11)}
+h1{font:700 clamp(38px,4.4vw,58px)/1.05 var(--font-display);letter-spacing:-0.025em;margin:0 0 var(--space-5);color:var(--ink);overflow-wrap:break-word;min-width:0;text-wrap:pretty}
+.lede{font-size:19px;line-height:1.55;color:var(--mute);margin:0 0 var(--space-6);max-width:44ch}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--space-5);border-radius:var(--radius-sm);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
+.btn.primary{background:var(--ink);color:var(--on-ink)}
+.btn.primary:hover{background:var(--mute)}
+.btn.primary:active{background:var(--quiet)}
+.btn.ghost{border:1px solid var(--line-strong);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--mute)}
+.btn.ghost:active{background:var(--raised)}
+
+/* The real terminal capture */
+.term{margin:0;min-width:0;background:var(--well);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-5) var(--space-5) var(--space-4) var(--space-5)}
+.term pre{margin:0;font:13px/1.75 var(--font-mono);color:var(--mute);white-space:pre-wrap;overflow-wrap:anywhere}
+.term code{font:inherit}
+.term .cmd{color:var(--ink)}
+.term .cmd::before{content:"$ ";color:var(--quiet)}
+.term .copy{color:var(--ink)}
+.term .stop{color:var(--ink);font-weight:700}
+.term .dim{color:var(--quiet)}
+.term figcaption{margin-top:var(--space-4);padding-top:var(--space-3);border-top:1px solid var(--line);font-size:14px;color:var(--quiet)}
+
+/* Sections */
+h2{font:700 clamp(32px,4vw,44px)/1.08 var(--font-display);letter-spacing:-0.02em;margin:0 0 var(--space-4);overflow-wrap:break-word;min-width:0}
+.sub{color:var(--mute);margin:0;max-width:62ch}
+
+/* The loop: a tinted well, full bleed */
+.loop-band{background:var(--well);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--space-12) 0 var(--space-10)}
+.loop-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-8);align-items:baseline;margin-bottom:var(--space-8)}
+.loop{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(max-content,1.3fr) repeat(4,minmax(0,1fr));border-top:1px solid var(--line-strong);counter-reset:step}
+.loop li{counter-increment:step;padding:var(--space-4) var(--space-3) 0 0;font-size:15px;line-height:1.35;color:var(--ink);position:relative}
+.loop li::before{content:counter(step);display:block;font:700 28px/1 var(--font-display);color:var(--quiet);margin-bottom:var(--space-3);font-variant-numeric:tabular-nums}
+.loop li.gate::before{color:var(--ink)}
+.gate-pill{display:inline-block;border:1.5px solid var(--accent);color:var(--ink);border-radius:var(--radius-pill);padding:var(--space-1) var(--space-3);font-weight:600;white-space:nowrap}
+
+/* The crew: plain ground, no rule */
+.crew{padding:var(--space-12) 0 var(--space-11)}
+.crew-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-5);flex-wrap:wrap;margin-bottom:var(--space-7)}
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6)}
+.groups h3{font:600 17px/1.3 var(--font-text);margin:0 0 var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--line-strong)}
+.groups ul{list-style:none;margin:0;padding:0}
+.groups li{font-size:17px;color:var(--mute);padding:var(--space-2) 0;border-bottom:1px solid var(--line)}
+.groups li:last-child{border-bottom:0}
+.veto{color:var(--accent);font-weight:600;margin-left:var(--space-2)}
+
+/* Safety: hairline above, heading left, list right */
+.safety{border-top:1px solid var(--line);padding:var(--space-10) 0 var(--space-11);display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,1.3fr);gap:var(--space-8);align-items:start}
+.rules{list-style:none;margin:0;padding:0}
+.rules li{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:var(--space-6);color:var(--mute);font-size:17px;padding:var(--space-6) 0;border-bottom:1px solid var(--line)}
+.rules li:first-child{padding-top:var(--space-2)}
+.rules li:last-child{border-bottom:0}
+.rules b{color:var(--ink);font:700 22px/1.25 var(--font-display);letter-spacing:-0.01em}
+
+/* Install: a raised card */
+.install{background:var(--raised);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-8);margin:var(--space-11) 0 var(--space-10);display:grid;grid-template-columns:minmax(0,0.6fr) minmax(0,1.4fr);gap:var(--space-7);align-items:start}
+.install pre{margin:0;background:var(--ground);border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--space-5);font:13px/1.75 var(--font-mono);color:var(--ink);overflow-x:auto}
+.install code{font:inherit}
+.install .c{color:var(--quiet)}
+.install .sub{margin-top:var(--space-4)}
+.install .sub code{font:14px var(--font-mono);color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:var(--space-6) 0 var(--space-8);color:var(--quiet);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-3)}
+footer a{color:var(--mute)}
+
+@media (max-width:1040px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:var(--space-7);padding:var(--space-8) 0 var(--space-9)}
+  .loop{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:var(--space-6)}
+  .loop-head{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+  .groups{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:var(--space-7)}
+  .safety{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
+  .install{grid-template-columns:minmax(0,1fr);gap:var(--space-5);padding:var(--space-6)}
+}
+@media (max-width:640px){
+  .links{gap:var(--space-4)}
+  .links a.opt{display:none}
+  .hero{padding:var(--space-7) 0 var(--space-8)}
+  .lede{font-size:17px}
+  .term{padding:var(--space-4)}
+  .term pre{font-size:12px}
+  .loop-band{padding:var(--space-9) 0}
+  .loop{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .groups,.rules li{grid-template-columns:minmax(0,1fr)}
+  .rules li{gap:var(--space-2);padding:var(--space-5) 0}
+  .crew{padding:var(--space-9) 0 var(--space-8)}
+  .safety{padding:var(--space-9) 0}
+  .install{padding:var(--space-5);margin-bottom:var(--space-8)}
+  .install pre{font-size:12.5px;padding:var(--space-4)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main"><a class="brand" href="#top" id="top"><img src="logo.svg" alt="" width="32" height="32">PostPilot 360</a>
+<div class="links"><a class="opt" href="#crew">Crew</a><a class="opt" href="#safety">Safety</a><a href="#install">Install</a><a href="https://github.com/WhyInat1/postpilot360">GitHub</a></div></nav>
+
+<header class="hero">
+<div>
+<h1>A social media team that publishes nothing until you approve it.</h1>
+<p class="lede">Trends, copy, design, video and publishing for YouTube, Instagram, Facebook, LinkedIn and X, from your own computer.</p>
+<div class="actions"><a class="btn primary" href="#install">Install</a><a class="btn ghost" href="https://github.com/WhyInat1/postpilot360">View on GitHub</a></div>
+</div>
+<figure class="term" aria-label="Terminal output from postpilot queue approve">
+<pre><code><span class="cmd">postpilot queue approve 3 --by "Meera Iyer"</span>
+<span class="dim">…</span>
+QA for instagram post: <span class="stop">BLOCKED</span>
+  <span class="stop">[block] ai_tells</span>
+          - AI-sounding phrases to rewrite: captivating, cutting-edge
+  [ pass] platform_limits
+  [ pass] disclosure
+  [ warn] rights
+  [ pass] brand_voice
+  [ pass] links
+  [ pass] media
+  [ pass] duplicate</code></pre>
+<figcaption>Real output, trimmed.</figcaption>
+</figure>
+</header>
+</div>
+
+<section class="loop-band" aria-labelledby="loop-title">
+<div class="wrap">
+<div class="loop-head">
+<h2 id="loop-title">One loop, every day</h2>
+<p class="sub">Nothing is published before step 7, your approval.</p>
+</div>
+<ol class="loop">
+<li>Trend scan</li><li>Ideas</li><li>Brief</li><li>Production</li><li>QA and brand</li><li>Queue</li>
+<li class="gate"><span class="gate-pill">Your approval</span></li>
+<li>Publish</li><li>Community</li><li>Analytics</li><li>Learnings</li>
+</ol>
+</div>
+</section>
+
+<div class="wrap">
+<section class="crew" id="crew" aria-labelledby="crew-title">
+<div class="crew-head">
+<h2 id="crew-title">29 specialists, two vetoes</h2>
+<a href="https://github.com/WhyInat1/postpilot360/blob/main/docs/crew.md">See all 29 roles</a>
+</div>
+<div class="groups">
+<div><h3>Plan</h3><ul>
+<li data-agent="head-of-social">Head of Social</li><li data-agent="content-strategist">Content Strategist</li><li data-agent="trend-research-analyst">Trend Analyst</li><li data-agent="search-seo-specialist">Search and SEO</li><li data-agent="social-listening-analyst">Social Listening</li>
+</ul></div>
+<div class="make"><h3>Make</h3><ul>
+<li data-agent="creative-director">Creative Director</li><li data-agent="copy-chief">Copy Chief</li><li data-agent="visual-designer">Visual Designer</li><li data-agent="photo-editor">Photo Editor</li><li data-agent="video-editor">Video Editor</li><li data-agent="vfx-3d-artist">3D and VFX</li><li data-agent="meme-producer">Meme Producer</li><li data-agent="voice-producer">Voice Producer</li><li data-agent="music-supervisor">Music Supervisor</li><li data-agent="localization-editor">Localization Editor</li><li data-agent="executive-voice-writer">Executive Voice Writer</li><li data-agent="event-coverage-producer">Event Coverage</li>
+</ul></div>
+<div><h3>Ship and reply</h3><ul>
+<li data-agent="producer">Producer</li><li data-agent="publishing-manager">Publishing Manager</li><li data-agent="community-manager">Community Manager</li><li data-agent="partnerships-manager">Partnerships Manager</li><li data-agent="paid-social-planner">Paid Social Planner</li><li data-agent="youtube-lead">YouTube Lead</li><li data-agent="shortform-lead">Short-form Lead</li><li data-agent="linkedin-x-lead">LinkedIn and X Lead</li>
+</ul></div>
+<div><h3>Measure and guard</h3><ul>
+<li data-agent="analytics-lead">Analytics Lead</li><li data-agent="growth-lead">Growth Lead</li><li data-agent="brand-guardian">Brand Guardian<span class="veto">veto</span></li><li data-agent="qa-editor">QA Editor<span class="veto">veto</span></li>
+</ul></div>
+</div>
+</section>
+
+<section class="safety" id="safety" aria-labelledby="safety-title">
+<h2 id="safety-title">Safe by construction</h2>
+<ul class="rules">
+<li><b>Official APIs only</b>No scraping, bots or fake engagement.</li>
+<li><b>Approval enforced in code</b>Terminal approval by default. MCP needs a one-time code; plugin hooks stop agents approving through PostPilot. Keep Bash prompts on.</li>
+<li><b>Fingerprinted at approval</b>Any later change to the file or text blocks publishing.</li>
+<li><b>Nothing is sent to us</b>Network calls go only to the platforms, trend sources and model downloads you choose.</li>
+</ul>
+</section>
+
+<section class="install" id="install" aria-labelledby="install-title">
+<div>
+<h2 id="install-title">Install</h2>
+<p class="sub">Python 3.10+ and ffmpeg. Each platform needs a developer app: see the <a href="https://github.com/WhyInat1/postpilot360/tree/main/docs/platforms">setup guides</a>.</p>
+</div>
+<div>
+<pre><code>pipx install "postpilot360[mcp] @ git+https://github.com/WhyInat1/postpilot360"
+brew install ffmpeg            <span class="c"># Windows: winget install ffmpeg</span>
+postpilot init
+
+<span class="c"># In Claude Code</span>
+/plugin marketplace add WhyInat1/postpilot360
+/plugin install postpilot360@postpilot360
+/postpilot360:pp-setup</code></pre>
+</div>
+</section>
+
+<footer><span>MIT licence. Built by Craftech 360, Bengaluru.</span><a href="https://github.com/WhyInat1/postpilot360">github.com/WhyInat1/postpilot360</a></footer>
+</div>
+</body>
+</html>

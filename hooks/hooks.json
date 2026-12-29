@@ -1,0 +1,28 @@
+{
+  "description": "PostPilot 360 approval-gate guard: blocks Claude from approving or publishing posts, reading approval codes, faking a terminal, switching off the approval gate or editing PostPilot's queue, audit log and settings. If python3 is missing the Bash/Edit guard fails open; the queue_approve guard is set to block on failure.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|Edit|Write|MultiEdit|NotebookEdit)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/hooks/guard.py",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__.*__queue_approve$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}\"/hooks/guard.py",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

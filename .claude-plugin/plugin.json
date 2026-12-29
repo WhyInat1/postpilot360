@@ -1,0 +1,24 @@
+{
+  "name": "postpilot360",
+  "displayName": "PostPilot 360",
+  "version": "0.1.0",
+  "description": "The 360 Crew: 29 specialist agents, 36 playbooks and daily/weekly slash commands that run a brand's YouTube, Instagram, Facebook, LinkedIn and X like an in-house social team, on top of the PostPilot 360 engine. Official APIs only; a named human approves every post and every public reply.",
+  "author": {
+    "name": "Craftech 360",
+    "url": "https://github.com/WhyInat1"
+  },
+  "homepage": "https://github.com/WhyInat1/postpilot360",
+  "repository": "https://github.com/WhyInat1/postpilot360",
+  "license": "MIT",
+  "icon": "./assets/logo-mark.png",
+  "keywords": [
+    "social-media",
+    "youtube",
+    "instagram",
+    "linkedin",
+    "content-calendar",
+    "video-editing",
+    "agents",
+    "mcp"
+  ]
+}

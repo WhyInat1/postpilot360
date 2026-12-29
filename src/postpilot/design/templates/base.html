@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:">
+<style>
+@page { size: ${width}px ${height}px; margin: 0; }
+$css
+</style>
+</head>
+<body>
+$pages
+<script>
+(function () {
+  function fit(el) {
+    var min = parseFloat(el.dataset.min || "0.45");
+    var start = parseFloat(getComputedStyle(el).fontSize);
+    var size = start;
+    var box = el.parentElement;
+    var guard = 0;
+    while ((el.scrollWidth > el.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1) &&
+           size > start * min && guard < 80) {
+      size *= 0.95;
+      el.style.fontSize = size + "px";
+      guard += 1;
+    }
+    el.dataset.fitted = (size / start).toFixed(3);
+  }
+  function run() {
+    document.querySelectorAll(".fit").forEach(fit);
+    window.__ppReady = true;
+  }
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(run); } else { run(); }
+})();
+</script>
+</body>
+</html>

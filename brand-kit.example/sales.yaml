@@ -1,0 +1,9 @@
+# Where leads go. PostPilot does not connect to CRMs in v1; the human pastes the note.
+owners:
+  - {region: "India South", name: "<owner>"}
+  - {region: "Gulf", name: "<owner>"}
+crm_note_template: |
+  Source: {platform} {link}
+  Who: {handle} ({public bio})
+  Said: {quote}
+  Next step: {next_step}

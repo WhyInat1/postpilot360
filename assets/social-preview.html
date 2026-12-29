@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  GitHub social preview, 1280 x 640 (Settings > General > Social preview). Render with:
+    python scripts/render.py file://$PWD/assets/social-preview.html assets/social-preview.png 1280 640
+  Everything sits inside a 80 px safe margin, because some sites crop the edges.
+  Fonts load from ../docs/fonts (Inter, SIL OFL 1.1; see docs/fonts/OFL.txt).
+-->
+<html lang="en"><head><meta charset="utf-8"><title>PostPilot 360 social preview</title><style>
+@font-face{font-family:"PP Display";src:url(../docs/fonts/InterDisplay-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"PP Text";src:url(../docs/fonts/Inter-Regular.woff2) format("woff2");font-weight:400}
+:root{--ground:#0B0D12;--ink:#F4F2EE;--mute:#B9B6AF;--quiet:#8C8983;--line:#1C1F27;--accent:#FF5A1F}
+html,body{margin:0}
+.b{width:1280px;height:640px;background:var(--ground);color:var(--ink);box-sizing:border-box;padding:88px 96px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;align-items:center;gap:28px}
+.top svg{width:112px;height:112px;flex:none}
+.name{font-family:"PP Display";font-weight:700;font-size:64px;letter-spacing:-1.5px;line-height:1}
+.name span{color:var(--accent)}
+h1{font-family:"PP Display";font-weight:700;font-size:70px;letter-spacing:-2px;line-height:1.06;margin:0}
+.foot{display:flex;justify-content:space-between;align-items:baseline;font-family:"PP Text";font-size:24px;color:var(--quiet)}
+.foot b{font-weight:400;color:var(--mute)}
+.ring{position:absolute;right:-300px;top:-360px;width:640px;height:640px;border:2px solid var(--line);border-radius:50%}
+</style></head><body><div class="b"><div class="ring"></div>
+<div class="top">
+<svg viewBox="0 0 512 512" aria-hidden="true">
+  <path d="M 383.3 172.7 A 150 150 0 1 0 404 268" fill="none" stroke="#F4F2EE" stroke-width="30" stroke-linecap="round"/>
+  <path d="M 338 178 L 178 246 L 240 270 L 262 334 Z" fill="#F4F2EE" stroke="#F4F2EE" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="414" cy="208" r="22" fill="#FF5A1F"/>
+</svg>
+<div class="name">PostPilot <span>360</span></div></div>
+<h1>A social media team that publishes<br>nothing until you approve it.</h1>
+<div class="foot"><b>YouTube, Instagram, Facebook, LinkedIn and X</b><span>github.com/WhyInat1/postpilot360</span></div>
+</div></body></html>

@@ -1,0 +1,6 @@
+# Terms that must never appear in public content unless marked public.
+# Supplier and part names, model numbers, price words.
+# <motor supplier name>
+# <controller model>
+per day rate
+quotation

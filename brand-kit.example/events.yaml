@@ -1,0 +1,3 @@
+# Dated moments the calendar and trend scan use. Add your industry's expos.
+- {name: "Republic Day", date: 2027-01-26, region: IN}
+- {name: "<industry expo>", start: 2027-01-17, end: 2027-01-22, city: "<city>", our_role: "exhibitor"}

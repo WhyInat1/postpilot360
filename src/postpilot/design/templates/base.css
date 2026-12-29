@@ -1,0 +1,59 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: transparent; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.canvas {
+  position: relative; overflow: hidden; width: var(--w); height: var(--h);
+  background: var(--bg); color: var(--fg); font-family: var(--body-font), "Inter", "Helvetica Neue", Arial, sans-serif;
+  page-break-after: always; break-after: page;
+}
+.canvas:last-child { page-break-after: auto; break-after: auto; }
+.bgimg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.82) 100%); }
+.safe {
+  position: absolute; top: var(--pt); right: var(--pr); bottom: var(--pb); left: var(--pl);
+  display: flex; flex-direction: column;
+}
+.row { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 2); }
+.logo { height: calc(var(--u) * 6); width: auto; max-width: 40%; object-fit: contain; }
+.kicker {
+  font-family: var(--body-font), sans-serif; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .14em; font-size: calc(var(--u) * 2.4); color: var(--kicker);
+}
+.main { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; overflow: hidden; }
+.rule { width: calc(var(--u) * 10); height: calc(var(--u) * .9); background: var(--accent); margin-bottom: calc(var(--u) * 4); }
+.headline {
+  font-family: var(--heading-font), sans-serif; font-weight: 800; line-height: 1.04; letter-spacing: -.02em;
+  font-size: calc(var(--u) * 10); overflow-wrap: break-word; hyphens: manual; text-wrap: balance; max-width: 100%;
+}
+.subline {
+  font-weight: 400; line-height: 1.35; font-size: calc(var(--u) * 3.6); margin-top: calc(var(--u) * 3.5);
+  max-width: 88%;
+}
+.body { font-weight: 400; line-height: 1.45; font-size: calc(var(--u) * 3.4); margin-top: calc(var(--u) * 3); max-width: 92%; }
+.cta {
+  display: inline-block; background: var(--accent); color: var(--accent-fg); font-weight: 700;
+  font-size: calc(var(--u) * 2.8); padding: calc(var(--u) * 1.6) calc(var(--u) * 3.2); border-radius: 999px;
+}
+.handle { font-size: calc(var(--u) * 2.4); font-weight: 500; }
+.page { font-size: calc(var(--u) * 2.4); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* quote card */
+.quote .mark { font-family: var(--heading-font), serif; font-weight: 800; color: var(--accent); font-size: calc(var(--u) * 22); line-height: .7; height: calc(var(--u) * 11); }
+.quote .headline { font-weight: 600; line-height: 1.18; letter-spacing: -.01em; font-size: calc(var(--u) * 7); }
+.quote .author { margin-top: calc(var(--u) * 4); font-size: calc(var(--u) * 3); font-weight: 600; display: flex; align-items: center; gap: calc(var(--u) * 2); }
+.quote .author::before { content: ""; display: inline-block; width: calc(var(--u) * 6); height: calc(var(--u) * .5); background: var(--accent); }
+
+/* youtube thumbnail */
+.thumb .split { position: absolute; inset: 0; display: grid; grid-template-columns: 56% 44%; }
+.thumb .text { position: relative; padding: var(--pt) var(--u) var(--pb) var(--pl); display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.thumb .headline { font-weight: 900; text-transform: uppercase; line-height: .98; letter-spacing: -.015em; font-size: calc(var(--u) * 14); }
+.thumb .media { position: relative; background: var(--accent); }
+.thumb .media .bgimg { inset: 0; }
+.thumb .tag { position: absolute; left: var(--pl); top: var(--pt); }
+.thumb .kicker { background: var(--accent); color: var(--accent-fg); padding: calc(var(--u) * .8) calc(var(--u) * 1.6); border-radius: calc(var(--u) * .6); }
+
+/* carousel slide */
+.slide .progress { position: absolute; left: 0; bottom: 0; height: calc(var(--u) * .9); background: var(--accent); }
+.slide .headline { font-size: calc(var(--u) * 8); }
+.slide.cover .headline { font-size: calc(var(--u) * 10.5); }
+.slide .swipe { font-size: calc(var(--u) * 2.4); font-weight: 700; color: var(--kicker); }

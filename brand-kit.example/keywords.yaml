@@ -1,0 +1,6 @@
+# Search terms by pillar, with intent (learn, compare, hire).
+work_showcase:
+  - {term: "kinetic installation", intent: hire}
+  - {term: "expo stand design ideas", intent: learn}
+behind_the_mechanism:
+  - {term: "how kinetic sculptures work", intent: learn}

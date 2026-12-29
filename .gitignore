@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+# never commit credentials or local state
+.env
+*.token
+client_secret*.json
+credentials*.json
+.postpilot/
+.mypy_cache/
+*.db
+audit.jsonl
+.claude/settings.local.json
+.DS_Store

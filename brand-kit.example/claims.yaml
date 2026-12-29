@@ -1,0 +1,10 @@
+# Every number, award, client name and quote cleared for public use.
+# source_type: official | first_party | research | third_party
+- id: C-0001
+  claim: "<what you can prove, worded exactly>"
+  source_type: first_party
+  evidence: "<internal record that proves it; never published>"
+  source_url: null
+  public: false            # set true only after the human clears it
+  checked_on: 2027-01-01
+  checked_by: trend-research-analyst

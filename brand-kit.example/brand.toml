@@ -1,0 +1,28 @@
+# Brand kit. Use it in either place, or both:
+#   - copy this file to ~/.postpilot/brand.toml, and/or
+#   - paste the [brand_kit] table into ~/.postpilot/config.toml.
+# How the two merge: brand.toml is read first, then every key set in config.toml's
+# [brand_kit] table overrides it, key by key. So brand.toml can hold the full kit and
+# config.toml only the keys you want to change.
+# The design engine reads the visual keys (colours, fonts, logo) from the merged kit.
+# qa_check's brand-voice rules (banned words, competitors, confidential terms) are read from
+# config.toml's [brand_kit] table only, where unknown keys are refused so a typo cannot
+# silently switch a rule off. Keep the three lists in step with banned.txt, competitors.txt
+# and confidential.txt, which the agents read.
+
+[brand_kit]
+name = "Your Brand"
+handle = "@yourbrand"
+primary = "#111111"
+secondary = "#F4F1EA"
+accent = "#E4572E"
+background = "#0E0E10"
+text = "#F5F5F5"
+heading_font = "Inter"
+body_font = "Inter"
+# logo_path = "~/.postpilot/media/brand/logo.png"
+banned_words = ["world-class", "best-in-class", "next-gen", "synergy"]
+competitors = []            # "@competitor_handle", "Competitor Company"; never commit your real list
+confidential_terms = []     # supplier names, model numbers, price words
+require_full_name = true
+max_emojis = 2

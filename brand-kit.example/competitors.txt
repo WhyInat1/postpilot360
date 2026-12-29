@@ -1,0 +1,3 @@
+# One handle or company name per line. Kept local; never commit your real list.
+# @competitor_handle
+# Competitor Company Name

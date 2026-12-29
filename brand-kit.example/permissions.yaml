@@ -1,0 +1,8 @@
+# Client projects and what may be published.
+- project: example-installation
+  client: "<client name>"
+  may_show_work: true
+  may_name_client: false
+  embargo_until: null       # ISO date-time with +05:30, or null
+  conditions: "no client name; no venue branding"
+  evidence: "<email or contract reference>"

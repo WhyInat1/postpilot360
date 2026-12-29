@@ -1,0 +1,24 @@
+{
+  "name": "postpilot360",
+  "owner": {
+    "name": "Craftech 360",
+    "url": "https://github.com/WhyInat1"
+  },
+  "description": "PostPilot 360: an open-source, local-first social media engine with a 29-agent crew, 36 skills and 18 slash commands for Claude Code.",
+  "plugins": [
+    {
+      "name": "postpilot360",
+      "source": "./",
+      "description": "The 360 Crew for PostPilot 360: 29 specialist agents for trends, ideas, copy, design, video, voice, music, 3D, publishing through a human approval gate, community reply drafts and a weekly 360 report.",
+      "category": "marketing",
+      "tags": [
+        "social-media",
+        "youtube",
+        "instagram",
+        "linkedin",
+        "x",
+        "facebook"
+      ]
+    }
+  ]
+}
