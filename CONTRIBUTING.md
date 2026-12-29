@@ -22,7 +22,7 @@ bandit -q -r src
 python scripts/check_docs_tools.py
 ```
 
-All four must pass. The last one checks that every MCP tool named in the README, docs, agents, skills and commands exists in the code, so rename a tool and its docs in the same pull request. CI runs the same checks on Python 3.10 to 3.13, plus `pip-audit`.
+All four must pass. The last one checks that every MCP tool named in the README, docs, agents, skills and commands exists in the code, so rename a tool and its docs in the same pull request. CI runs the same checks on Python 3.11 to 3.14, plus `pip-audit`.
 
 ## Ground rules
 
@@ -36,7 +36,7 @@ All four must pass. The last one checks that every MCP tool named in the README,
 
 ## Style
 
-- Python 3.10+, type hints, small modules.
+- Python 3.11+, type hints, small modules.
 - Plain comments that explain why, not what. No banners or emoji.
 - Docs in plain English. Say what a feature does and what it does not do. Be honest about platform limits.
 - Working on PostPilot itself with Claude Code? Disable the 360 Crew plugin in that checkout. Its safety hook blocks edits that mention the approval settings, which includes parts of this codebase.

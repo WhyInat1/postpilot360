@@ -10,7 +10,7 @@ Built by Craftech 360, Bengaluru. MIT licence. Project site: [whyinat1.github.io
 
 ## Quick start
 
-You need Python 3.10 or newer and ffmpeg.
+You need Python 3.11 or newer and ffmpeg.
 
 ```bash
 pipx install "postpilot360[mcp] @ git+https://github.com/WhyInat1/postpilot360"
