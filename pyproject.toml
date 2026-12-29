@@ -47,7 +47,7 @@ dependencies = [
 [project.optional-dependencies]
 mcp = ["mcp>=2.2,<3"]
 captions = ["faster-whisper>=1.0,<2"]
-ai = ["anthropic>=0.40,<1"]
+ai = ["anthropic>=0.40,<3"]
 design = ["playwright>=1.44,<2"]
 voice = ["kokoro>=0.9,<1", "soundfile>=0.12,<1"]
 retouch = ["rembg[cpu]>=2.0.82,<3"]
